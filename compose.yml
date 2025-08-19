@@ -1,0 +1,16 @@
+services:
+  kali:
+    build: .
+    container_name: kali-tp
+    stdin_open: true # Equivalent de -i
+    tty: true        # Equivalent de -t
+    privileged: true
+    ports:
+      - "2222:22"   # SSH
+      - "8080:80"   # HTTP
+      - "8443:443"  # HTTPS
+    volumes:
+      - ./kali-data:/root
+    environment:
+      - TZ=Europe/Paris
+    restart: unless-stopped
