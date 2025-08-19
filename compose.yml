@@ -1,6 +1,6 @@
 services:
   kali:
-    build: .
+    build: ./kali-build
     container_name: kali-tp
     stdin_open: true # Equivalent de -i
     tty: true        # Equivalent de -t
